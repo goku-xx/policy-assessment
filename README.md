@@ -40,31 +40,34 @@ Manual policy review is slow, can vary between reviewers, and can miss absent or
 
 ## Application Demo
 
-**Watch the Application Demo:** `<ADD_LOOM_VIDEO_URL_HERE>`
+**Watch the Application Demo:** https://www.loom.com/share/275b7ef1b2ee448f8b7b33d3c5f5263b
 
 _Placeholder._ The video should show: introduction, upload, analysis, five results, evidence and reasons, an override with comment, reload showing the saved review, the PDF report, and optionally the rows in PostgreSQL.
 
+
 ## Screenshots
 
-_Placeholders: add these images to `docs/screenshots/`, then remove the comment markers._
+Click any screenshot to view it in full resolution.
 
-| File | Capture |
-|---|---|
-| home.png | Upload page |
-| upload.png | A selected file with name and size |
-| results.png | Results with rating badges and expanded evidence |
-| review.png | An overridden rating with comment |
-| report.png | Progress complete, download button and PDF |
-| mobile.png | Narrow-screen results page |
+### Launch Page
+[![Launch Page](docs/screenshots/launchpage.png)](docs/screenshots/launchpage.png)
 
-<!--
-![Upload page](docs/screenshots/home.png)
-![Selected file](docs/screenshots/upload.png)
-![Assessment results](docs/screenshots/results.png)
-![Human review](docs/screenshots/review.png)
-![PDF report](docs/screenshots/report.png)
-![Mobile view](docs/screenshots/mobile.png)
--->
+### AI Analysis
+
+[![Analysis Page 1](docs/screenshots/analysepage1.png)](docs/screenshots/analysepage1.png)
+
+[![Analysis Page 2](docs/screenshots/analysepage2.png)](docs/screenshots/analysepage2.png)
+
+[![Analysis Page 3](docs/screenshots/analysepage3.png)](docs/screenshots/analysepage3.png)
+
+### Database
+
+[![PostgreSQL Requirements](docs/screenshots/postgrerequirements.png)](docs/screenshots/postgrerequirements.png)
+
+[![Assessment Details](docs/screenshots/postgreassesementdetails.png)](docs/screenshots/postgreassesementdetails.png)
+
+[![Assessment Results](docs/screenshots/postgreassessmentresults.png)](docs/screenshots/postgreassessmentresults.png)
+
 
 ## System Architecture
 
