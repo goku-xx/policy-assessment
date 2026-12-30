@@ -31,3 +31,4 @@ export const saveReview = (id: number, rating: Rating, comment: string) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ rating, comment }),
   });
+export const reportUrl = (id: number) => `${BASE}/api/assessments/${id}/report`;

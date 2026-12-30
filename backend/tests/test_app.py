@@ -114,3 +114,13 @@ def test_review_and_persistence(monkeypatch):
     client.put(url, json={"rating": "Not met", "comment": "Owner is outdated"})
     r = client.get(f"/api/assessments/{a['id']}").json()["results"][0]
     assert (r["ai_rating"], r["reviewer_rating"], r["review_status"]) == ("Met", "Not met", "overridden")
+
+def test_report_only_after_all_reviews(monkeypatch):
+    mock(monkeypatch)
+    a = upload().json()
+    url = f"/api/assessments/{a['id']}/report"
+    assert client.get(url).status_code == 409
+    for r in a["results"]:
+        client.put(f"/api/assessment-results/{r['id']}/review", json={"rating": r["ai_rating"], "comment": "<b> & ok"})
+    res = client.get(url)
+    assert res.status_code == 200 and res.content.startswith(b"%PDF")

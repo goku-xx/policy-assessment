@@ -4,12 +4,13 @@ from typing import Literal
 
 from fastapi import FastAPI, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from db import Assessment, Requirement, Result, Session
 from extract import MAX_BYTES, extract
 from llm import AppError, assess
+from report import build_report
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:3000")],
@@ -82,3 +83,11 @@ def review(result_id: int, body: Review):
         r.reviewer_rating, r.reviewer_comment = body.rating, comment or None
         r.reviewed_at = datetime.now()
         return result_json(r)
+
+@app.get("/api/assessments/{assessment_id}/report")
+def report(assessment_id: int):
+    data = get_assessment(assessment_id)
+    if any(r["review_status"] == "pending" for r in data["results"]):
+        raise AppError(409, "Review all five requirements before downloading the report.")
+    return Response(build_report(data), media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="assessment-{assessment_id}.pdf"'})

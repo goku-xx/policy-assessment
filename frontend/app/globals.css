@@ -1,1 +1,5 @@
 @import "tailwindcss";
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-lg motion-safe:hover:-translate-y-0.5; }
+  .btn { @apply inline-block w-full cursor-pointer rounded-lg bg-linear-to-r from-indigo-600 to-teal-600 px-5 py-3 text-center font-medium text-white transition hover:brightness-110 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto; }
+}
