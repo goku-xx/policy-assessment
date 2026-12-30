@@ -42,7 +42,7 @@ Manual policy review is slow, can vary between reviewers, and can miss absent or
 
 **Watch the Application Demo:** https://www.loom.com/share/275b7ef1b2ee448f8b7b33d3c5f5263b
 
-_Placeholder._ The video should show: introduction, upload, analysis, five results, evidence and reasons, an override with comment, reload showing the saved review, the PDF report, and optionally the rows in PostgreSQL.
+The video should show: introduction, upload, analysis, five results, evidence and reasons, an override with comment, reload showing the saved review, the PDF report, and optionally the rows in PostgreSQL.
 
 
 ## Screenshots
