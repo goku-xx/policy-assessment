@@ -1,7 +1,7 @@
 import io, json, os
 from types import SimpleNamespace as NS
 
-os.environ["DATABASE_URL"] = "postgresql+psycopg://postgres:postgres@localhost:5432/policy_test"  # wiped by tests
+os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/policy_test")  # tables are dropped
 import groq, httpx, pytest
 from fastapi.testclient import TestClient
 from reportlab.pdfgen import canvas
