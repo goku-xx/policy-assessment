@@ -437,7 +437,7 @@ The application shows a practical human-in-the-loop use of an LLM: structured, v
 
 - **Project:** AI-Powered Information Security Policy Assessment
 - **Context:** Junior AI Developer take-home assignment
-- **GitHub:** `<ADD_GITHUB_REPOSITORY_URL_HERE>`
-- **Loom demo:** `<ADD_LOOM_VIDEO_URL_HERE>`
+- **GitHub:** https://github.com/goku-xx/policy-assessment.git
+- **Loom demo:** https://www.loom.com/share/275b7ef1b2ee448f8b7b33d3c5f5263b
 
 More detail: [Architecture](docs/ARCHITECTURE.md), [Database](docs/DATABASE.md), [API](docs/API.md), [AI assessment](docs/AI_ASSESSMENT.md), [Development](docs/DEVELOPMENT.md).
